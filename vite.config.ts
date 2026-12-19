@@ -29,6 +29,14 @@ export default defineConfig({
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
+      workbox: {
+        navigateFallbackDenylist: [/^\/api\//],
+        runtimeCaching: [{
+          urlPattern: ({ url }) => url.pathname.startsWith('/api/recettes'),
+          handler: 'NetworkFirst',
+          options: { cacheName: 'api-recettes', networkTimeoutSeconds: 4, cacheableResponse: { statuses: [200] } },
+        }],
+      },
     }),
   ],
   resolve: {
@@ -36,4 +44,5 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: { proxy: { '/api': 'http://localhost:8787' } },
 })

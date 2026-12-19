@@ -1,8 +1,31 @@
 {
-  "name": "cakemel",
-  "compatibility_date": "2026-10-10",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+	"name": "cakemel",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-10-10",
+	// L'application Vue servie (SPA).
+	// Seules les routes /api/* passent d'abord par le Worker.
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "single-page-application",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	// Base Cloudflare D1 : créer avec `npx wrangler d1 create cakemel`
+	"d1_databases": [
+		{
+			"binding": "cakemel",
+			"database_name": "cakemel",
+			"database_id": "57ddba18-d533-47ce-a411-ba6625ff41e6",
+			"remote": true
+		}
+	],
+	// URL publique de l'appli (sert aux redirections OAuth).
+	"vars": {
+		"APP_ORIGIN": "https://cakemel.melissaleray27.workers.dev"
+	},
+	"observability": {
+		"enabled": true
+	}
 }
