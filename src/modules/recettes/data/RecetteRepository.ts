@@ -1,79 +1,16 @@
-import { db, type CakemelDatabase } from '@/core/db/database'
 import type { NouvelleRecette, Recette } from '../domain/types'
+import { ApiRecetteRepository } from './ApiRecetteRepository'
 
-export class RecetteRepository {
-  private readonly database: CakemelDatabase
-
-  // La base est injectable : on peut passer une base de test
-  constructor(database: CakemelDatabase = db) {
-    this.database = database
-  }
-
-  async create(data: Partial<NouvelleRecette>): Promise<Recette> {
-    const now = new Date().toISOString()
-    const recette: Recette = {
-      id: crypto.randomUUID(),
-      titre: '',
-      description: '',
-      portions: null,
-      tempsPrep: null,
-      tempsCuisson: null,
-      source: '',
-      notes: '',
-      favori: false,
-      tags: [],
-      ingredients: [],
-      etapes: [],
-      ...data,
-      createdAt: now,
-      updatedAt: now,
-    }
-    await this.database.recettes.add(recette)
-    return recette
-  }
-
-  get(id: string): Promise<Recette | undefined> {
-    return this.database.recettes.get(id)
-  }
-
-  update(id: string, changes: Partial<NouvelleRecette>): Promise<number> {
-    return this.database.recettes.update(id, {
-      ...changes,
-      updatedAt: new Date().toISOString(),
-    })
-  }
-
-  delete(id: string): Promise<void> {
-    return this.database.recettes.delete(id)
-  }
-
-  list(): Promise<Recette[]> {
-    return this.database.recettes.orderBy('titre').toArray()
-  }
-
-  findFavoris(): Promise<Recette[]> {
-    return this.database.recettes.filter((recette) => recette.favori).toArray()
-  }
-
-  findByTag(tag: string): Promise<Recette[]> {
-    return this.database.recettes.where('tags').equals(tag).toArray()
-  }
-
-  async search(texte: string): Promise<Recette[]> {
-    const q = texte.trim().toLowerCase()
-    const toutes = await this.list()
-    if (!q) return toutes
-    return toutes.filter(
-      (r) =>
-        r.titre.toLowerCase().includes(q) ||
-        r.ingredients.some((i) => i.nom.toLowerCase().includes(q)) ||
-        r.tags.some((t) => t.toLowerCase().includes(q)),
-    )
-  }
-
-  async bulkUpsert(recettes: Recette[]): Promise<void> {
-    await this.database.recettes.bulkPut(recettes)
-  }
+/** Ce que les écrans attendent d'une source de recettes. */
+export interface RecetteRepository {
+  list(): Promise<Recette[]>
+  get(id: string): Promise<Recette | undefined>
+  create(data: NouvelleRecette): Promise<Recette>
+  /** Remplace entièrement la recette : il faut donc envoyer tous les champs. */
+  update(id: string, data: NouvelleRecette): Promise<Recette>
+  setFavori(id: string, favori: boolean): Promise<void>
+  delete(id: string): Promise<void>
 }
 
-export const recetteRepository = new RecetteRepository()
+// Les recettes vivent maintenant côté serveur (Worker + D1).
+export const recetteRepository: RecetteRepository = new ApiRecetteRepository()

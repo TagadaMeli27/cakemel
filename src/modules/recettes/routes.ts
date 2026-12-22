@@ -14,11 +14,6 @@ export const recettesRoutes: RouteRecordRaw[] = [
     meta: { titre: 'Mes favoris' },
   },
   {
-    path: '/theme',
-    name: 'theme-preview',
-    component: () => import('./views/ThemePreview.vue'),
-  },
-  {
     path: '/recettes/creer',
     name: 'recette-creation',
     component: () => import('./views/EditView.vue'),

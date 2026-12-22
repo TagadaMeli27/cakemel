@@ -3,7 +3,7 @@ import { reactive, ref } from 'vue'
 import type { VForm } from 'vuetify/components'
 import type { NouvelleRecette, Recette } from '../domain/types'
 
-const props = defineProps<{ initial?: Recette }>()
+const props = defineProps<{ initial?: Recette; enCours?: boolean; desactive?: boolean }>()
 
 const emit = defineEmits<{
   save: [data: NouvelleRecette]
@@ -155,7 +155,7 @@ async function onSubmit() {
     <div class="d-flex ga-2 mt-4">
       <v-btn variant="text" @click="emit('cancel')">Annuler</v-btn>
       <v-spacer />
-      <v-btn type="submit" color="primary">Enregistrer</v-btn>
+      <v-btn type="submit" color="primary" :loading="enCours" :disabled="desactive">Enregistrer</v-btn>
     </div>
   </v-form>
 </template>

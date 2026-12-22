@@ -1,6 +1,7 @@
 // TSConfig du Worker Cloudflare (API /api/*) : types Workers, sans DOM.
 {
   "include": ["worker/**/*.ts"],
+  "exclude": ["worker/**/__tests__/**"],
   "compilerOptions": {
     "composite": true,
     "target": "ES2022",

@@ -1,0 +1,8 @@
+DEV_USER_ID=00000000-0000-4000-8000-000000000001
+
+# Pour tester la vraie connexion en local : supprimer DEV_USER_ID ci-dessus (il contourne la connexion),
+# puis renseigner les identifiants créés chez Google et Discord :
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
+# DISCORD_CLIENT_ID=
+# DISCORD_CLIENT_SECRET=

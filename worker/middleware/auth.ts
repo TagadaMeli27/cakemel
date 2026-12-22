@@ -1,9 +1,6 @@
-import { getCookie } from 'hono/cookie'
 import { defineMiddleware } from 'hono/handler'
 import type { AppBindings } from '../env'
-import { sha256Hex } from '../lib/text'
-
-export const SESSION_COOKIE = 'cakemel_session'
+import { utilisateurDeSession } from '../auth/session'
 
 const estLocal = (hote: string) => hote === 'localhost' || hote === '127.0.0.1'
 
@@ -42,16 +39,9 @@ export const requireUser = defineMiddleware<AppBindings>(async (c, next) => {
     return next()
   }
 
-  const jeton = getCookie(c, SESSION_COOKIE)
-  if (!jeton) return c.json({ error: 'non_authentifie' }, 401)
+  const userId = await utilisateurDeSession(c)
+  if (!userId) return c.json({ error: 'non_authentifie' }, 401)
 
-  const session = await c.env.DB.prepare(
-    "SELECT user_id FROM sessions WHERE token_hash = ? AND expires_at > datetime('now')",
-  )
-    .bind(await sha256Hex(jeton))
-    .first<{ user_id: string }>()
-  if (!session) return c.json({ error: 'non_authentifie' }, 401)
-
-  c.set('userId', session.user_id)
+  c.set('userId', userId)
   return next()
 })

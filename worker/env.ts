@@ -1,4 +1,6 @@
-export interface Env {
+import type { SecretsOAuth } from './auth/providers'
+
+export interface Env extends SecretsOAuth {
   DB: D1Database
   ASSETS: Fetcher
   /** URL publique de l'appli (wrangler.jsonc > vars). */
