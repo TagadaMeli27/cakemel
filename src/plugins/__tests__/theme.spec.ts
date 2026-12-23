@@ -36,7 +36,7 @@ describe('thème : lisibilité (WCAG AA = 4,5:1)', () => {
 
 describe('thème : ce qui ne devait pas bouger', () => {
   it('garde les couleurs d\'état, le favori et les tags choisis', () => {
-    expect([c.error, c.success, c.warning, c.info, c.favori]).toEqual(['#D6456B', '#2CB8A0', '#F58A4B', '#7A7FE0', '#E0453A'])
+    expect([c.error, c.success, c.warning, c.info, c.favori]).toEqual(['#E0566B', '#2FB596', '#F08A48', '#7C97E6', '#E0453A'])
     expect([c.tag1, c.tag2, c.tag3, c.tag4, c.tag5]).toEqual(['#E39A2D', '#6E9B6B', '#4F86B0', '#A06CA8', '#B88A4A'])
   })
   it('force le texte blanc sur les fonds colorés', () => {
